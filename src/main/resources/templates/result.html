@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Job Match Results</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            padding: 30px;
+        }
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+        h1 {
+            color: #2563eb;
+        }
+        .result {
+            white-space: pre-wrap;
+            line-height: 1.7;
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        a {
+            display: inline-block;
+            margin: 15px 10px 0 0;
+            color: #2563eb;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🎯 Job Match Results</h1>
+
+    <div class="result" th:text="${matchResult}">
+        Job matching results will appear here.
+    </div>
+
+    <a href="/job-match">Check Another Job</a>
+    <a href="/">Back to Home</a>
+</div>
+</body>
+</html>

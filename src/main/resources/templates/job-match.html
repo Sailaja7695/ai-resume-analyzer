@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Description Matching</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fc;
+            margin: 0;
+            padding: 30px 15px;
+            color: #263248;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #3448c5;
+        }
+
+        p {
+            text-align: center;
+            color: #667085;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 22px 0 9px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccd2e0;
+            border-radius: 8px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            min-height: 220px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 22px;
+            background: #3448c5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #25369e;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #3448c5;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎯 Job Description Matching</h1>
+
+    <p>Check how well your resume matches a job opportunity.</p>
+    <p th:if="${error}"
+   th:text="${error}"
+   style="color:red; font-weight:bold;">
+</p>
+
+    <form action="/match-job" method="post"
+          enctype="multipart/form-data">
+
+        <label>Upload Your Resume (PDF)</label>
+
+        <input type="file"
+               name="resume"
+               accept=".pdf,application/pdf"
+               required>
+
+        <label>Paste Job Description</label>
+
+        <textarea name="jobDescription"
+                  placeholder="Paste the complete job description here..."
+                  required></textarea>
+
+        <button type="submit">
+            Analyze Job Match
+        </button>
+
+    </form>
+
+    <a href="/" class="back">← Back to Home</a>
+
+</div>
+
+</body>
+</html>

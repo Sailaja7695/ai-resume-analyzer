@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Analyzer</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fc;
+            color: #1e293b;
+        }
+
+        header {
+            background: linear-gradient(135deg, #172554, #2563eb);
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        header p {
+            color: #dbeafe;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+            text-align: center;
+        }
+
+        h2 {
+            color: #172554;
+            margin-bottom: 15px;
+        }
+
+        .upload-box {
+            border: 2px dashed #93c5fd;
+            background: #eff6ff;
+            padding: 35px 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .upload-box p {
+            margin-bottom: 15px;
+            color: #64748b;
+        }
+
+        input[type="file"] {
+            display: block;
+            margin: 20px auto;
+            max-width: 100%;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .job-button {
+            display: inline-block;
+            margin-top: 20px;
+            background: #3448c5;
+            color: white;
+            padding: 14px 25px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .job-button:hover {
+            background: #25369e;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+
+        @media(max-width:600px) {
+            header h1 {
+                font-size: 25px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🤖 AI Resume Analyzer</h1>
+        <p>Smart Resume Analysis Powered by Spring Boot & Gemini AI</p>
+    </header>
+
+    <div class="container">
+
+        <!-- Resume Analysis -->
+        <div class="card">
+
+            <h2>📄 Upload Your Resume</h2>
+
+            <p>Upload your PDF resume and get instant AI-powered feedback.</p>
+
+            <div class="upload-box">
+
+                <h2>📁 Choose Your Resume</h2>
+
+                <p>Supported format: PDF</p>
+
+                <form action="/upload"
+                      method="post"
+                      enctype="multipart/form-data">
+
+                    <input type="file"
+                           name="resume"
+                           accept=".pdf,application/pdf"
+                           required>
+
+                    <button type="submit">
+                        ✨ Analyze My Resume
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+
+        <!-- AI Resume Analysis Information -->
+        <div class="card">
+
+            <h2>✨ AI Resume Analysis</h2>
+
+            <p>Your resume score, skills, strengths and suggestions will appear here after uploading.</p>
+
+        </div>
+
+        <!-- Job Description Matching -->
+        <div class="card">
+
+            <h2>🎯 Job Description Matching</h2>
+
+            <p>Check how well your resume matches a job opportunity.</p>
+
+            <a href="/job-match" class="job-button">
+                Check Job Match
+            </a>
+
+        </div>
+
+    </div>
+
+    <footer>
+        AI Resume Analyzer | Built with Java, Spring Boot & Gemini AI
+    </footer>
+
+</body>
+</html>
